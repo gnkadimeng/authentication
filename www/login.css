@@ -1,0 +1,44 @@
+/* www/login.css */
+
+/* Style the login card */
+.auth-main {
+    border-radius: 18px !important;
+    padding: 25px !important;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25) !important;
+    background: white !important;
+}
+
+/* Login title */
+.auth-title {
+    font-size: 1.7rem !important;
+    font-weight: 600 !important;
+    margin-bottom: 0.5rem !important;
+    text-align: center !important;
+}
+
+/* Subtitle text */
+.auth-subtitle {
+    font-size: 0.9rem !important;
+    color: #555 !important;
+    margin-bottom: 1.5rem !important;
+    text-align: center;
+}
+
+/* Login labels */
+label {
+    font-size: 0.95rem !important;
+    font-weight: 500 !important;
+}
+
+/* Footer text */
+.auth-footer {
+    font-size: 0.75rem !important;
+    color: #666 !important;
+    text-align: center;
+}
+
+/* Custom background override */
+body {
+    background: linear-gradient(135deg, #0b3c5d, #00a2ff) !important;
+    background-attachment: fixed !important;
+}

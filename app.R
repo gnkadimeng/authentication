@@ -11,17 +11,83 @@ source("R/mod_guard.R")
 source("R/mod_manager.R")
 source("R/mod_admin.R")
 
+# --------------------------------------------------------------------
+# 1) Custom labels for the login page
+# --------------------------------------------------------------------
+shinymanager::set_labels(
+  language      = "en",
+  "please_auth" = "myAsset Secure Portal",
+  "username"    = "Username",
+  "password"    = "Password",
+  "login"       = "Sign in",
+  "logout"      = "Sign out",
+  "admin_mode"  = "User admin",
+  "go_to_app"   = "Enter dashboard"
+)
+
+# --------------------------------------------------------------------
+# 2) Base UI (what you see AFTER login)
+# --------------------------------------------------------------------
 base_ui <- fluidPage(
   titlePanel("Multi-user demo with SQLite + shinymanager (modular)"),
   verbatimTextOutput("auth_debug"),
   uiOutput("main_ui")
 )
 
+# --------------------------------------------------------------------
+# 3) Wrap base_ui in secure_app with customised login page
+#     (styling is moved to www/login.css)
+# --------------------------------------------------------------------
 ui <- secure_app(
   ui = base_ui,
-  enable_admin = TRUE   # gives built-in Admin mode button to admin users
+  enable_admin = TRUE,        # gives built-in Admin mode button to admin users
+  language = "en",
+
+  # Visual customisation for login screen:
+  theme = "flatly",           # Bootswatch theme, change if you like
+  background = NULL,          # let CSS handle the background
+
+  # Content at the top of the login panel
+  tags_top = tagList(
+    # Load external CSS from www/login.css
+    tags$head(
+      tags$link(rel = "stylesheet", type = "text/css", href = "login.css")
+    ),
+
+    # Logo (place the file in www/myasset_logo.png)
+    tags$img(
+      src = "myasset_logo.png",
+      height = 60,
+      style = "display:block; margin:0 auto 10px auto;"
+    ),
+
+    tags$h2(
+      "myAsset Verification Portal",
+      class = "auth-title"
+    ),
+    tags$p(
+      "Sign in with your assigned credentials to manage and verify assets.",
+      class = "auth-subtitle"
+    )
+  ),
+
+  # Content at the bottom of the login panel
+  tags_bottom = tagList(
+    tags$hr(),
+    tags$p(
+      "If you have trouble signing in, contact support@sigmoidanalytica.co.za",
+      class = "auth-footer"
+    ),
+    tags$p(
+      "© 2025 Sigmoid Analytica • Internal use only",
+      class = "auth-footer"
+    )
+  )
 )
 
+# --------------------------------------------------------------------
+# 4) Server
+# --------------------------------------------------------------------
 server <- function(input, output, session) {
 
   # 1) Authentication (no additional_columns in 1.0.410)
